@@ -1,0 +1,46 @@
+{
+  "name": "vscode-tweaks",
+  "displayName": "VSCode Tweaks",
+  "description": "Personal tweaks to make VSCode less annoying",
+  "version": "0.1.0",
+  "publisher": "planet57",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "VSCode Tweaks",
+      "properties": {
+        "vscode-tweaks.foldHeaders.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically fold file header comments (like IntelliJ IDEA)"
+        },
+        "vscode-tweaks.foldHeaders.maxLines": {
+          "type": "number",
+          "default": 30,
+          "description": "Maximum number of lines to scan for header comments"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "bun run compile",
+    "compile": "bun x tsc -p ./",
+    "watch": "bun x tsc -watch -p ./",
+    "package": "bun x vsce package",
+    "dev": "code --extensionDevelopmentPath=/Users/jason/ws/jdillon/vscode-tweaks"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
